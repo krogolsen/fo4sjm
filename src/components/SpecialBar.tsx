@@ -12,7 +12,6 @@ export const SpecialBar = ({ settler }: SpecialBarProps) => {
             : NaN;
     const statIndex = !Number.isNaN(rawStat) ? rawStat - 1 : -1;
 
-
     return (
         <div className="stat-strip">
             {settler.stats &&

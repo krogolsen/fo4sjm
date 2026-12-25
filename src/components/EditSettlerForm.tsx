@@ -2,18 +2,7 @@ import { useState } from "react";
 import { normalizeStatsArray, sortedSettlements } from "../helpers";
 import jobs from "../assets/jobs.json";
 import stats from "../assets/stats.json";
-import type { Settler } from "../types/";
-
-interface EditSettlerFormProps {
-  currentSettlement: string;
-  settler: Settler;
-  onSave: (
-    originalSettlement: string,
-    targetSettlement: string,
-    updatedSettler: Settler
-  ) => Promise<void> | void;
-  onCancel: () => void;
-}
+import type { EditSettlerFormProps, Settler } from "../types/";
 
 export const EditSettlerForm = ({
   currentSettlement,
