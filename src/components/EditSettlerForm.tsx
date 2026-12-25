@@ -2,7 +2,7 @@ import { useState } from "react";
 import { normalizeStatsArray, sortedSettlements } from "../helpers";
 import jobs from "../assets/jobs.json";
 import stats from "../assets/stats.json";
-import type { Settler } from "../services/db";
+import type { Settler } from "../types/";
 
 interface EditSettlerFormProps {
   currentSettlement: string;

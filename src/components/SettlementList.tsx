@@ -1,21 +1,17 @@
-import { useState } from "react";
 import { getStatValue } from "../helpers";
 import { useSettlementStore } from "../store/useSettlementStore";
 import jobs from "../assets/jobs.json";
 import stats from "../assets/stats.json";
-import {
-    deleteSettler,
-    moveOrUpdateSettler,
-    updateSettler,
-    type Settler,
-} from "../services/db";
+import { moveOrUpdateSettler } from "../services/db";
 import { EditSettlerForm } from "./EditSettlerForm";
+import { SettlerAction } from "./SettlerAction";
+import type { Settler } from "../types";
 
 export const SettlementList = () => {
     const data = useSettlementStore((state) => state.data);
     const setData = useSettlementStore((state) => state.setData);
-
-    const [editingKey, setEditingKey] = useState<string | null>(null);
+    const editingKey = useSettlementStore((state) => state.editingKey);
+    const setEditingKey = useSettlementStore((state) => state.setEditingKey);
 
     const handleSaveEdit = async (
         originalSettlement: string,
@@ -31,29 +27,6 @@ export const SettlementList = () => {
         setEditingKey(null);
     };
 
-    const handleToggleTraining = async (
-        settlementName: string,
-        settler: Settler
-    ) => {
-        const updated = await updateSettler(settlementName, {
-            ...settler,
-            training: !settler.training,
-        });
-        setData(updated);
-    };
-
-    const handleDeleteSettler = async (
-        settlementName: string,
-        settlerId?: string | number
-    ) => {
-        if (settlerId === undefined) return;
-        const updated = await deleteSettler(settlementName, settlerId);
-        if (editingKey === `${settlementName}::${settlerId}`) {
-            setEditingKey(null);
-        }
-        setData(updated);
-    };
-
     return (
         <>
             {data.map((item) => (
@@ -65,7 +38,7 @@ export const SettlementList = () => {
                     </summary>
 
                     <div className="settler-grid">
-                        {item.settlers.map((settler, index) => {
+                        {item.settlers.map((settler: Settler, index: string) => {
                             const rowKey = `${item.settlement}::${settler.id}`;
                             const isEditing = editingKey === rowKey;
                             const reactKey = settler.id ?? `${settler.name}-${index}`;
@@ -82,7 +55,7 @@ export const SettlementList = () => {
                                     />
                                 );
                             }
-                            
+
                             // Display
                             const job = jobs[settler.job];
                             const rawStat =
@@ -133,41 +106,7 @@ export const SettlementList = () => {
                                             })}
                                     </div>
 
-                                    <div className="settler-actions">
-                                        <button
-                                            type="button"
-                                            className={`btn-train ${settler.training ? "active" : ""}`}
-                                            title={
-                                                settler.training
-                                                    ? "Training (click to stop)"
-                                                    : "Not training (click to train)"
-                                            }
-                                            onClick={() =>
-                                                handleToggleTraining(item.settlement, settler)
-                                            }
-                                        >
-                                            Training
-                                        </button>
-
-                                        <button
-                                            type="button"
-                                            title="Edit settler"
-                                            onClick={() => setEditingKey(rowKey)}
-                                        >
-                                            Edit
-                                        </button>
-
-                                        <button
-                                            type="button"
-                                            className="btn-delete"
-                                            title="Delete settler"
-                                            onClick={() =>
-                                                handleDeleteSettler(item.settlement, settler.id)
-                                            }
-                                        >
-                                            ×
-                                        </button>
-                                    </div>
+                                    <SettlerAction settler={settler} item={item} rowKey={rowKey} />
                                 </div>
                             );
                         })}

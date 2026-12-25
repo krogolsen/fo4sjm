@@ -1,23 +1,5 @@
+import type { SettlementRecord, Settler } from '../types';
 import initialData from './data.json';
-
-export interface Settler {
-    id?: string | number;
-    name: string;
-    job: number;
-    training: boolean;
-    stats?: number[] | Record<string, number>;
-    note?: string;
-}
-
-export interface Settlement {
-    name: string;
-    dlc: string;
-}
-
-export interface SettlementRecord {
-    settlement: string;
-    settlers: Settler[];
-}
 
 const DB_NAME = 'SettlementManagerDB';
 const DB_VERSION = 1;

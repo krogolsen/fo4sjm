@@ -1,4 +1,4 @@
-import type { Settler } from "../services/db";
+import type { Settler } from "../types/";
 
 export function getStatValue(
     rawStats: Settler['stats'],
