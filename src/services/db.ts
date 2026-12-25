@@ -1,42 +1,8 @@
 import type { SettlementRecord, Settler } from '../types';
 import initialData from './data.json';
-
-const DB_NAME = 'SettlementManagerDB';
-const DB_VERSION = 1;
-const STORE_NAME = 'settlementData';
-
-function openDB(): Promise<IDBDatabase> {
-    return new Promise((resolve, reject) => {
-        const request = indexedDB.open(DB_NAME, DB_VERSION);
-
-        request.onupgradeneeded = () => {
-            const db = request.result;
-            if (!db.objectStoreNames.contains(STORE_NAME)) {
-                db.createObjectStore(STORE_NAME, { keyPath: 'settlement' });
-            }
-        };
-
-        request.onsuccess = () => resolve(request.result);
-        request.onerror = () => reject(request.error);
-    });
-}
-
-function runTx<T>(
-    mode: IDBTransactionMode,
-    fn: (store: IDBObjectStore) => IDBRequest<T>
-): Promise<T> {
-    return openDB().then(
-        (db) =>
-            new Promise<T>((resolve, reject) => {
-                const tx = db.transaction(STORE_NAME, mode);
-                const store = tx.objectStore(STORE_NAME);
-                const req = fn(store);
-
-                req.onsuccess = () => resolve(req.result);
-                req.onerror = () => reject(req.error);
-            })
-    );
-}
+import { STORE_NAME } from './DBInfo';
+import { openDB } from './openDB';
+import { runTx } from './runTx';
 
 // Seed from data.json once if IndexedDB is empty
 export async function getOrSeedSettlementData(): Promise<SettlementRecord[]> {
