@@ -22,3 +22,7 @@ export interface SettlerItemProps {
     item: SettlementRecord;
     rowKey: string;
 }
+
+export interface SpecialBarProps {
+    settler: Settler;
+}
