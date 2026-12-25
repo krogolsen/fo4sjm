@@ -1,0 +1,33 @@
+:root {
+  --bg: #0f1419;
+  --surface: #182026;
+  --surface-alt: #202a33;
+  --border: #2d3b47;
+  --text: #e6edf3;
+  --text-muted: #93a4b5;
+  --accent: #3fb950;
+  --accent-hover: #2ea043;
+  --danger: #f85149;
+  --secondary: #30363d;
+  --secondary-hover: #3c444d;
+  --radius: 6px;
+}
+
+#root {
+  max-width: 1080px;
+  margin: 0 auto;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  padding: 16px;
+  background-color: var(--bg);
+  color: var(--text);
+  font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+  font-size: 0.9rem;
+  line-height: 1.35;
+}

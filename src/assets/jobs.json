@@ -1,0 +1,240 @@
+[
+    {
+        "id": 0,
+        "name": "Unemployed",
+        "title": "Unemployed",
+        "group": "Vanilla",
+        "stat": 0
+    },
+    {
+        "id": 1,
+        "name": "Vanilla Farm",
+        "title": "Farmer",
+        "group": "Vanilla",
+        "stat": 0
+    },
+    {
+        "id": 2,
+        "name": "Defense",
+        "title": "Guard",
+        "group": "Vanilla",
+        "stat": 0
+    },
+    {
+        "id": 3,
+        "name": "Supply Lines",
+        "title": "Provisioner",
+        "group": "Vanilla",
+        "stat": 0
+    },
+    {
+        "id": 4,
+        "name": "Vanilla Scavenging ",
+        "title": "Scavenger",
+        "group": "Vanilla",
+        "stat": 0
+    },
+    {
+        "id": 5,
+        "name": "Trade Shop",
+        "title": "Merchant",
+        "group": "Vanilla",
+        "stat": 0
+    },
+    {
+        "id": 6,
+        "name": "Armor Shop",
+        "title": "Armor Merchant",
+        "group": "Vanilla",
+        "stat": 0
+    },
+    {
+        "id": 7,
+        "name": "Weapons Shop",
+        "title": "Weapons Merchant",
+        "group": "Vanilla",
+        "stat": 0
+    },
+    {
+        "id": 8,
+        "name": "Food and Drink",
+        "title": "Bartender",
+        "group": "Vanilla",
+        "stat": 0
+    },
+    {
+        "id": 9,
+        "name": "Clinic",
+        "title": "Doctor",
+        "group": "Vanilla",
+        "stat": 0
+    },
+    {
+        "id": 10,
+        "name": "Clothing Shop",
+        "title": "Clothing Merchant",
+        "group": "Vanilla",
+        "stat": 0
+    },
+    {
+        "id": 11,
+        "name": "Basic Farm",
+        "title": "Farmer",
+        "group": "Agriculture",
+        "stat": 3
+    },
+    {
+        "id": 12,
+        "name": "Advanced Farm",
+        "title": "Horticulturist ",
+        "group": "Agriculture",
+        "stat": 3
+    },
+    {
+        "id": 13,
+        "name": "High-Tech Farm",
+        "title": "Genetic Engineer",
+        "group": "Agriculture",
+        "stat": 3
+    },
+    {
+        "id": 14,
+        "name": "Junk Gathering",
+        "title": "Scavenger",
+        "group": "Industrial",
+        "stat": 1
+    },
+    {
+        "id": 15,
+        "name": "Building Materials Gathering",
+        "title": "Tear Down Expert",
+        "group": "Industrial",
+        "stat": 1
+    },
+    {
+        "id": 16,
+        "name": "Organic Materials Gathering",
+        "title": "Organic Collector",
+        "group": "Industrial",
+        "stat": 1
+    },
+    {
+        "id": 17,
+        "name": "Machine Parts Gathering",
+        "title": "Machine Disassembler",
+        "group": "Industrial",
+        "stat": 1
+    },
+    {
+        "id": 18,
+        "name": "Conversion - Coal Pit",
+        "title": "Material Handler",
+        "group": "Industrial",
+        "stat": 1
+    },
+    {
+        "id": 19,
+        "name": "Conversion - Distellery",
+        "title": "Material Handler",
+        "group": "Industrial",
+        "stat": 1
+    },
+    {
+        "id": 20,
+        "name": "Conversion - Lumber Yard",
+        "title": "Lumberjack",
+        "group": "Industrial",
+        "stat": 1
+    },
+    {
+        "id": 21,
+        "name": "Production - Magazin Press",
+        "title": "Magazine Publisher",
+        "group": "Industrial",
+        "stat": 1
+    },
+    {
+        "id": 22,
+        "name": "Production -  New Bugle",
+        "title": "Journalist",
+        "group": "Industrial",
+        "stat": 1
+    },
+    {
+        "id": 23,
+        "name": "Production -  Brewery",
+        "title": "Brewer",
+        "group": "Industrial",
+        "stat": 1
+    },
+    {
+        "id": 24,
+        "name": "Production -  Furinture Workshop",
+        "title": "Production Assembler",
+        "group": "Industrial",
+        "stat": 1
+    },
+    {
+        "id": 25,
+        "name": "Basic Defenses",
+        "title": "Guard",
+        "group": "Martial",
+        "stat": 6
+    },
+    {
+        "id": 26,
+        "name": "Advanced Defenses",
+        "title": "Combat Engineer",
+        "group": "Martial",
+        "stat": 6
+    },
+    {
+        "id": 27,
+        "name": "High-Tech Defenses",
+        "title": "Guard",
+        "group": "Martial",
+        "stat": 6
+    },
+    {
+        "id": 28,
+        "name": "Armory",
+        "title": "Quartermaster",
+        "group": "Martial",
+        "stat": 6
+    },
+    {
+        "id": 29,
+        "name": "Battlefield Scavengers",
+        "title": "Battlefield Scavenger",
+        "group": "Martial",
+        "stat": 6
+    },
+    {
+        "id": 30,
+        "name": "Field Medics",
+        "title": "Field Surgeon",
+        "group": "Martial",
+        "stat": 6
+    },
+    {
+        "id": 31,
+        "name": "Prison",
+        "title": "Warden",
+        "group": "Martial",
+        "stat": 6
+    },
+    {
+        "id": 32,
+        "name": "Recruitment Center",
+        "title": "Recruitment Officer",
+        "group": "Martial",
+        "stat": 6
+    },
+    {
+        "id": 33,
+        "name": "Watch Tower",
+        "title": "Spotter",
+        "group": "Martial",
+        "stat": 6
+    }
+]

@@ -1,0 +1,38 @@
+[
+
+    {
+        "id": 1,
+        "Stat": "Strength",
+        "Abbreviation": "S"
+    },
+    {
+        "id": 2,
+        "Stat": "Perception",
+        "Abbreviation": "P"
+    },
+    {
+        "id": 3,
+        "Stat": "Endurance",
+        "Abbreviation": "E"
+    },
+    {
+        "id": 4,
+        "Stat": "Charisma",
+        "Abbreviation": "C"
+    },
+    {
+        "id": 5,
+        "Stat": "Intelligence",
+        "Abbreviation": "I"
+    },
+    {
+        "id": 6,
+        "Stat": "Agility",
+        "Abbreviation": "A"
+    },
+    {
+        "id": 7,
+        "Stat": "Luck",
+        "Abbreviation": "L"
+    }
+]

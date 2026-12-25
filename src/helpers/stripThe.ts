@@ -1,0 +1,1 @@
+export const stripThe = (str: string) => str.replace(/^the\s+/i, '').trim();
