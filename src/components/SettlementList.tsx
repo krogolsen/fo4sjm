@@ -5,7 +5,7 @@ import stats from "../assets/stats.json";
 import { moveOrUpdateSettler } from "../services/db";
 import { EditSettlerForm } from "./EditSettlerForm";
 import { SettlerAction } from "./SettlerAction";
-import type { Settler } from "../types";
+import type { Settler } from "../types/";
 
 export const SettlementList = () => {
     const data = useSettlementStore((state) => state.data);
@@ -38,7 +38,7 @@ export const SettlementList = () => {
                     </summary>
 
                     <div className="settler-grid">
-                        {item.settlers.map((settler: Settler, index: string) => {
+                        {item.settlers.map((settler: Settler, index) => {
                             const rowKey = `${item.settlement}::${settler.id}`;
                             const isEditing = editingKey === rowKey;
                             const reactKey = settler.id ?? `${settler.name}-${index}`;
