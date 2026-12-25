@@ -91,7 +91,7 @@ export const SettlementList = () => {
         <>
             {
                 data.map((item) => (
-                    <details key={item.settlement} open className="settlement-group">
+                    <details key={item.settlement} className="settlement-group">
                         <summary className="settlement-header">
                             <h3>
                                 {item.settlement} ({item.settlers.length})
