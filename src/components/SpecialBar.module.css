@@ -19,6 +19,8 @@
     line-height: 1.4;
     font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
     color: var(--text-muted);
+    width:35px;
+    text-align: center;
 }
 
 /* Responsive wrap on narrow screens */
