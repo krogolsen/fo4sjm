@@ -1,8 +1,10 @@
 import stats from '.././assets/stats.json';
 
-export function normalizeStatsArray(
+interface NormalizeArray {
   rawStats?: number[] | Record<string, number>
-): number[] {
+}
+
+export function normalizeStatsArray({ rawStats }: NormalizeArray): number[] {
   if (Array.isArray(rawStats)) {
     return stats.map((_, idx) => Number(rawStats[idx] ?? 1));
   }
