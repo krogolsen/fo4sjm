@@ -236,5 +236,180 @@
         "title": "Spotter",
         "group": "Martial",
         "stat": 6
+    },
+    {
+        "id": 34,
+        "name": "Caravan Services",
+        "title": "Caravaneer",
+        "group": "Municipal",
+        "stat": 7
+    },
+    {
+        "id": 35,
+        "name": "Tax Services",
+        "title": "Tax Collector",
+        "group": "Municipal",
+        "stat": 0
+    },
+    {
+        "id": 36,
+        "name": "Basic Power Plant",
+        "title": "Mechanic",
+        "group": "Municipal",
+        "stat": 5
+    },
+    {
+        "id": 37,
+        "name": "Advanced Power Plant",
+        "title": "Mechanic",
+        "group": "Municipal",
+        "stat": 5
+    },
+    {
+        "id": 38,
+        "name": "High-Tech Power Plant",
+        "title": "Mechanic",
+        "group": "Municipal",
+        "stat": 5
+    },
+    {
+        "id": 39,
+        "name": "Communications",
+        "title": "Comms Operator",
+        "group": "Municipal",
+        "stat": 0
+    },
+    {
+        "id": 40,
+        "name": "Power Transfer",
+        "title": "Grid Supervisor",
+        "group": "Municipal",
+        "stat": 2
+    },
+    {
+        "id": 41,
+        "name": "Basic Water Plant",
+        "title": "Well Digger",
+        "group": "Municipal",
+        "stat": 2
+    },
+    {
+        "id": 42,
+        "name": "Advanced Water Plant",
+        "title": "Well Digger",
+        "group": "Municipal",
+        "stat": 2
+    },
+    {
+        "id": 43,
+        "name": "High-Tech Water Plant",
+        "title": "Well Digger",
+        "group": "Municipal",
+        "stat": 2
+    },
+    {
+        "id": 44,
+        "name": "Cemetery",
+        "title": "Caretaker",
+        "group": "Municipal",
+        "stat": 0
+    },
+    {
+        "id": 45,
+        "name": "Hospital",
+        "title": "Infectiologist",
+        "group": "Municipal",
+        "stat": 0
+    },
+    {
+        "id": 46,
+        "name": "Sanitation",
+        "title": "Custodian",
+        "group": "Municipal",
+        "stat": 2
+    },
+    {
+        "id": 47,
+        "name": "Armor Store",
+        "title": "Armor Merchant",
+        "group": "Commercial",
+        "stat": 4
+    },
+    {
+        "id": 48,
+        "name": "Bar",
+        "title": "Bartender",
+        "group": "Commercial",
+        "stat": 4
+    },
+    {
+        "id": 49,
+        "name": "Barber Shop",
+        "title": "Barber",
+        "group": "Commercial",
+        "stat": 4
+    },
+    {
+        "id": 50,
+        "name": "Bookstore",
+        "title": "Book Merchant",
+        "group": "Commercial",
+        "stat": 4
+    },
+    {
+        "id": 51,
+        "name": "Medical Clinic",
+        "title": "Doctor",
+        "group": "Commercial",
+        "stat": 4
+    },
+    {
+        "id": 52,
+        "name": "Clothing Store",
+        "title": "Clothing Merchant",
+        "group": "Commercial",
+        "stat": 4
+    },
+    {
+        "id": 53,
+        "name": "Furniture Store",
+        "title": "Furniture Craftsman",
+        "group": "Commercial",
+        "stat": 4
+    },
+    {
+        "id": 54,
+        "name": "General Store",
+        "title": "Merchant",
+        "group": "Commercial",
+        "stat": 4
+    },
+    {
+        "id": 55,
+        "name": "Pet Store",
+        "title": "Animal Trafficker",
+        "group": "Commercial",
+        "stat": 4
+    },
+    {
+        "id": 56,
+        "name": "Power Armor Store",
+        "title": "Power Armor Merchant",
+        "group": "Commercial",
+        "stat": 4
+    },
+    {
+        "id": 57,
+        "name": "Robotics Store",
+        "title": "Robotics Merchant",
+        "group": "Commercial",
+        "stat": 4
+    },
+    {
+        "id": 58,
+        "name": "Weapons Store",
+        "title": "Weapons Merchant",
+        "group": "Commercial",
+        "stat": 4
     }
 ]

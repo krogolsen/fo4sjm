@@ -99,7 +99,7 @@ export const SettlementAddForm = () => {
                         <input
                             type="number"
                             min={1}
-                            max={10}
+                            max={50}
                             value={newSettlerStats[idx] ?? 1}
                             onChange={(e) =>
                                 setNewSettlerStats((prev) =>
