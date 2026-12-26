@@ -1,0 +1,105 @@
+.settlementGroup {
+    margin-bottom: 12px;
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    background: rgba(24, 32, 38, 0.45);
+}
+
+.settlementHeader {
+    list-style: none;
+    cursor: pointer;
+    padding: 8px 12px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    user-select: none;
+    background: var(--surface);
+    border-radius: var(--radius);
+}
+
+.settlementGroup[open] .settlementHeader {
+    border-bottom: 1px solid var(--border);
+    border-bottom-left-radius: 0;
+    border-bottom-right-radius: 0;
+}
+
+.settlementHeader::-webkit-details-marker {
+    display: none;
+}
+
+.settlementHeader::before {
+    content: '▶';
+    font-size: 0.7rem;
+    color: var(--accent);
+    transition: transform 0.15s ease;
+}
+
+.settlementGroup[open] .settlementHeader::before {
+    transform: rotate(90deg);
+}
+
+.settlementHeader h3 {
+    margin: 0;
+    font-size: 1rem;
+    font-weight: 700;
+}
+
+.jobGroupHeader {
+    margin-left: 14px;
+    font-size: 10px;
+}
+
+.settlerGrid {
+    display: flex;
+    flex-direction: column;
+    padding: 4px 8px;
+}
+
+.settlerRow {
+    display: grid;
+    grid-template-columns: minmax(100px, 1.1fr) minmax(110px, 1.2fr) minmax(80px, 1.4fr) auto auto;
+    align-items: center;
+    gap: 8px;
+    padding: 4px 6px;
+    border-bottom: 1px solid rgba(45, 59, 71, 0.55);
+    font-size: 0.82rem;
+}
+
+.settlerName {
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    color: #fff;
+}
+
+.settlerJob {
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    color: var(--text-muted);
+}
+
+.settlerNote {
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    font-size: 0.78rem;
+    font-style: italic;
+    color: var(--text-muted);
+}
+
+.settlerRow:last-child {
+    border-bottom: none;
+}
+
+.settlerRow:hover {
+    background: rgba(32, 42, 51, 0.65);
+}
+
+/* Responsive wrap on narrow screens */
+@media (max-width: 680px) {
+    .settlerRow {
+        grid-template-columns: 1fr 1fr auto;
+        row-gap: 3px;
+    }
+}

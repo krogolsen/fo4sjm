@@ -1,0 +1,29 @@
+.statStrip span.statHighlight {
+    background: rgba(63, 185, 80, 0.22);
+    border-color: var(--accent);
+    color: var(--accent);
+    font-weight: 700;
+}
+
+.statStrip {
+    display: flex;
+    gap: 2px;
+}
+
+.statStrip span {
+    background: var(--surface-alt);
+    border: 1px solid var(--border);
+    border-radius: 3px;
+    padding: 0 4px;
+    font-size: 0.7rem;
+    line-height: 1.4;
+    font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+    color: var(--text-muted);
+}
+
+/* Responsive wrap on narrow screens */
+@media (max-width: 680px) {
+    .statStrip {
+        grid-column: 1 / -1;
+    }
+}

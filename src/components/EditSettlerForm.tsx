@@ -3,6 +3,7 @@ import { normalizeStatsArray, sortedSettlements } from "../helpers";
 import jobs from "../assets/jobs.json";
 import stats from "../assets/stats.json";
 import type { EditSettlerFormProps, Settler } from "../types/";
+import styles from './EditSettlerForm.module.css'
 
 export const EditSettlerForm = ({
   currentSettlement,
@@ -35,7 +36,7 @@ export const EditSettlerForm = ({
   };
 
   return (
-    <div className="settler-card editing">
+    <div className={`${styles.settlerCard} ${styles.editing}`}>
       <label>
         Name
         <input
@@ -83,7 +84,7 @@ export const EditSettlerForm = ({
         />
       </label>
 
-      <label className="checkbox-row">
+      <label className={styles.checkboxRow}>
         <input
           type="checkbox"
           checked={editTraining}
@@ -92,7 +93,7 @@ export const EditSettlerForm = ({
         Training
       </label>
 
-      <div className="edit-stats-grid">
+      <div className={styles.editStatsGrid}>
         {stats.map((s, idx) => (
           <label key={s.Abbreviation}>
             {s.Abbreviation}
@@ -113,8 +114,8 @@ export const EditSettlerForm = ({
         ))}
       </div>
 
-      <div className="settler-actions">
-        <button type="button" className="btn-save" onClick={handleSave}>
+      <div className={styles.settlerActions}>
+        <button type="button" className={styles.btnSave} onClick={handleSave}>
           Save
         </button>
         <button type="button" onClick={onCancel}>

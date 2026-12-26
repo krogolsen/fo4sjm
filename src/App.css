@@ -11,13 +11,13 @@ form {
   margin-bottom: 18px;
 }
 
-form > label {
+form>label {
   font-size: 0.8rem;
   font-weight: 600;
   color: var(--text-muted);
 }
 
-form > div {
+form>div {
   width: 100%;
   display: flex;
   flex-wrap: wrap;
@@ -26,7 +26,7 @@ form > div {
   border-top: 1px solid var(--border);
 }
 
-form > div label {
+form>div label {
   display: inline-flex;
   align-items: center;
   gap: 4px;
@@ -72,234 +72,4 @@ button {
 
 button:hover {
   background: var(--secondary-hover);
-}
-
-button[type='submit'],
-.btn-save {
-  background: var(--accent);
-  border-color: var(--accent);
-  color: #0b1116;
-}
-
-button[type='submit']:hover,
-.btn-save:hover {
-  background: var(--accent-hover);
-}
-
-.btn-delete {
-  background: transparent;
-  border-color: var(--danger);
-  color: var(--danger);
-  margin-left: auto;
-}
-
-.btn-delete:hover {
-  background: var(--danger);
-  color: #fff;
-}
-
-/* Collapsible Settlement Sections */
-.settlement-group {
-  margin-bottom: 12px;
-  border: 1px solid var(--border);
-  border-radius: var(--radius);
-  background: rgba(24, 32, 38, 0.45);
-}
-
-.settlement-header {
-  list-style: none;
-  cursor: pointer;
-  padding: 8px 12px;
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  user-select: none;
-  background: var(--surface);
-  border-radius: var(--radius);
-}
-
-.settlement-group[open] .settlement-header {
-  border-bottom: 1px solid var(--border);
-  border-bottom-left-radius: 0;
-  border-bottom-right-radius: 0;
-}
-
-.settlement-header::-webkit-details-marker {
-  display: none;
-}
-
-.settlement-header::before {
-  content: '▶';
-  font-size: 0.7rem;
-  color: var(--accent);
-  transition: transform 0.15s ease;
-}
-
-.settlement-group[open] .settlement-header::before {
-  transform: rotate(90deg);
-}
-
-.settlement-header h3 {
-  margin: 0;
-  font-size: 1rem;
-  font-weight: 700;
-}
-
-/* Ultra-Dense Single-Row Settler List */
-.settler-grid {
-  display: flex;
-  flex-direction: column;
-  padding: 4px 8px;
-}
-
-.settler-row {
-  display: grid;
-  grid-template-columns: minmax(100px, 1.1fr) minmax(110px, 1.2fr) minmax(80px, 1.4fr) auto auto;
-  align-items: center;
-  gap: 8px;
-  padding: 4px 6px;
-  border-bottom: 1px solid rgba(45, 59, 71, 0.55);
-  font-size: 0.82rem;
-}
-
-.settler-note {
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
-  font-size: 0.78rem;
-  font-style: italic;
-  color: var(--text-muted);
-}
-
-/* Highlighted job-relevant stat in the S.P.E.C.I.A.L. strip */
-.stat-strip span.stat-highlight {
-  background: rgba(63, 185, 80, 0.22);
-  border-color: var(--accent);
-  color: var(--accent);
-  font-weight: 700;
-}
-
-.settler-row:last-child {
-  border-bottom: none;
-}
-
-.settler-row:hover {
-  background: rgba(32, 42, 51, 0.65);
-}
-
-.settler-name {
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
-  color: #fff;
-}
-
-.settler-job {
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
-  color: var(--text-muted);
-}
-
-.settler-primary-stat {
-  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
-  font-size: 0.78rem;
-  font-weight: 700;
-  color: var(--accent);
-}
-
-.stat-strip {
-  display: flex;
-  gap: 2px;
-}
-
-.stat-strip span {
-  background: var(--surface-alt);
-  border: 1px solid var(--border);
-  border-radius: 3px;
-  padding: 0 4px;
-  font-size: 0.7rem;
-  line-height: 1.4;
-  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
-  color: var(--text-muted);
-}
-
-.settler-actions {
-  display: flex;
-  align-items: center;
-  gap: 4px;
-  justify-self: end;
-}
-
-.settler-actions button {
-  padding: 1px 6px;
-  font-size: 0.74rem;
-  line-height: 1.4;
-}
-
-.btn-train.active {
-  background: rgba(63, 185, 80, 0.2);
-  border-color: var(--accent);
-  color: var(--accent);
-}
-
-.btn-delete {
-  background: transparent;
-  border-color: transparent;
-  color: var(--danger);
-  font-size: 0.9rem !important;
-  padding: 0 5px !important;
-}
-
-.btn-delete:hover {
-  background: var(--danger);
-  color: #fff;
-}
-
-/* Inline Edit Row (expands only for the settler being edited) */
-.settler-card.editing {
-  background: var(--surface);
-  border: 1px solid var(--accent);
-  border-radius: var(--radius);
-  padding: 8px;
-  margin: 4px 0;
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 8px;
-}
-
-.settler-card.editing label {
-  display: inline-flex;
-  align-items: center;
-  gap: 4px;
-  font-size: 0.78rem;
-  color: var(--text-muted);
-}
-
-.settler-card.editing .checkbox-row {
-  color: var(--text);
-}
-
-.edit-stats-grid {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 4px;
-}
-
-.job-group-header {
-  margin-left: 14px;
-  font-size: 10px;
-}
-
-
-/* Responsive wrap on narrow screens */
-@media (max-width: 680px) {
-  .settler-row {
-    grid-template-columns: 1fr 1fr auto;
-    row-gap: 3px;
-  }
-  .stat-strip {
-    grid-column: 1 / -1;
-  }
 }

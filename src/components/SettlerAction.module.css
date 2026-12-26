@@ -1,0 +1,31 @@
+.settlerActions {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  justify-self: end;
+}
+
+.settlerActions button {
+  padding: 1px 6px;
+  font-size: 0.74rem;
+  line-height: 1.4;
+}
+
+.btnTrain.active {
+  background: rgba(63, 185, 80, 0.2);
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
+.btnDelete {
+  background: transparent;
+  border-color: transparent;
+  color: var(--danger);
+  font-size: 0.9rem !important;
+  padding: 0 5px !important;
+}
+
+.btnDelete:hover {
+  background: var(--danger);
+  color: #fff;
+}

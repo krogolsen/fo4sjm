@@ -1,6 +1,7 @@
 import { deleteSettler, updateSettler } from "../services/db";
 import { useSettlementStore } from "../store/useSettlementStore";
 import type { Settler, SettlerItemProps } from "../types";
+import styles from './SettlerAction.module.css'
 
 export const SettlerAction = ({ settler, item, rowKey }: SettlerItemProps) => {
     const setData = useSettlementStore((state) => state.setData);
@@ -31,10 +32,10 @@ export const SettlerAction = ({ settler, item, rowKey }: SettlerItemProps) => {
     };
 
     return (
-        <div className="settler-actions">
+        <div className={styles.settlerActions}>
             <button
                 type="button"
-                className={`btn-train ${settler.training ? "active" : ""}`}
+                className={`${styles.btnTrain} ${settler.training ? styles.active : ""}`}
                 title={
                     settler.training
                         ? "Training (click to stop)"
@@ -57,7 +58,7 @@ export const SettlerAction = ({ settler, item, rowKey }: SettlerItemProps) => {
 
             <button
                 type="button"
-                className="btn-delete"
+                className={styles.btnDelete}
                 title="Delete settler"
                 onClick={() =>
                     handleDeleteSettler(item.settlement, settler.id)

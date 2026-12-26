@@ -1,0 +1,48 @@
+.settlerCard.editing {
+    background: var(--surface);
+    border: 1px solid var(--accent);
+    border-radius: var(--radius);
+    padding: 8px;
+    margin: 4px 0;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+}
+
+.settlerCard.editing label {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    font-size: 0.78rem;
+    color: var(--text-muted);
+}
+
+.settlerCard.editing .checkboxRow {
+    color: var(--text);
+}
+
+.editStatsGrid {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px;
+}
+
+.settlerActions {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    justify-self: end;
+}
+
+button[type='submit'],
+.btnSave {
+    background: var(--accent);
+    border-color: var(--accent);
+    color: #0b1116;
+}
+
+button[type='submit']:hover,
+.btnSave:hover {
+    background: var(--accent-hover);
+}

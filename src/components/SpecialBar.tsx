@@ -2,6 +2,7 @@ import { getStatValue } from "../helpers";
 import stats from "../assets/stats.json";
 import jobs from "../assets/jobs.json";
 import type { SpecialBarProps } from "../types";
+import styles from './SpecialBar.module.css'
 
 export const SpecialBar = ({ settler }: SpecialBarProps) => {
 
@@ -13,7 +14,7 @@ export const SpecialBar = ({ settler }: SpecialBarProps) => {
     const statIndex = !Number.isNaN(rawStat) ? rawStat - 1 : -1;
 
     return (
-        <div className="stat-strip">
+        <div className={styles.statStrip}>
             {settler.stats &&
                 stats.map((s, idx) => {
                     const val = getStatValue(
@@ -25,7 +26,7 @@ export const SpecialBar = ({ settler }: SpecialBarProps) => {
                     return (
                         <span
                             key={s.Abbreviation}
-                            className={isJobStat ? "stat-highlight" : undefined}
+                            className={isJobStat ? styles.statHighlight : undefined}
                             title={
                                 isJobStat
                                     ? `${s.Stat} (Required for ${job?.name})`

@@ -6,6 +6,7 @@ import { EditSettlerForm } from "./EditSettlerForm";
 import { SettlerAction } from "./SettlerAction";
 import type { Settler } from "../types/";
 import { SpecialBar } from "./SpecialBar";
+import styles from './SettlementList.module.css'
 
 const UNASSIGNED_GROUP = "Unassigned";
 
@@ -54,8 +55,8 @@ export const SettlementList = () => {
                 const groupedSettlers = groupSettlersByJobGroup(item.settlers);
 
                 return (
-                    <details key={item.settlement} className="settlement-group">
-                        <summary className="settlement-header">
+                    <details key={item.settlement} className={styles.settlementGroup}>
+                        <summary className={styles.settlementHeader}>
                             <h3>
                                 {item.settlement} ({item.settlers.length})
                             </h3>
@@ -63,11 +64,11 @@ export const SettlementList = () => {
 
                         {groupedSettlers.map(([groupName, groupSettlers]) => (
                             <Fragment key={groupName}>
-                                <span className="job-group-header">
+                                <span className={styles.jobGroupHeader}>
                                     {groupName} ({groupSettlers.length})
                                 </span>
 
-                                <div className="settler-grid">
+                                <div className={styles.settlerGrid}>
                                     {groupSettlers.map((settler: Settler, index) => {
                                         const rowKey = `${item.settlement}::${settler.id}`;
                                         const isEditing = editingKey === rowKey;
@@ -90,19 +91,19 @@ export const SettlementList = () => {
                                         const job = jobs[settler.job];
 
                                         return (
-                                            <div key={reactKey} className="settler-row">
-                                                <strong className="settler-name" title={settler.name}>
+                                            <div key={reactKey} className={styles.settlerRow}>
+                                                <strong className={styles.settlerName} title={settler.name}>
                                                     {settler.name}
                                                 </strong>
 
                                                 <span
-                                                    className="settler-job"
+                                                    className={styles.settlerJob}
                                                     title={job?.name ?? "Unemployed"}
                                                 >
                                                     {job?.name ?? "Unemployed"}
                                                 </span>
 
-                                                <span className="settler-note" title={settler.note ?? ""}>
+                                                <span className={styles.settlerNote} title={settler.note ?? ""}>
                                                     {settler.note ?? ""}
                                                 </span>
 
