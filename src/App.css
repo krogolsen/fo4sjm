@@ -287,6 +287,12 @@ button[type='submit']:hover,
   gap: 4px;
 }
 
+.job-group-header {
+  margin-left: 14px;
+  font-size: 10px;
+}
+
+
 /* Responsive wrap on narrow screens */
 @media (max-width: 680px) {
   .settler-row {

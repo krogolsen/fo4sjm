@@ -1,3 +1,4 @@
+import { Fragment } from "react";
 import { useSettlementStore } from "../store/useSettlementStore";
 import jobs from "../assets/jobs.json";
 import { moveOrUpdateSettler } from "../services/db";
@@ -5,6 +6,27 @@ import { EditSettlerForm } from "./EditSettlerForm";
 import { SettlerAction } from "./SettlerAction";
 import type { Settler } from "../types/";
 import { SpecialBar } from "./SpecialBar";
+
+const UNASSIGNED_GROUP = "Unassigned";
+
+function groupSettlersByJobGroup(settlers: Settler[]): Array<[string, Settler[]]> {
+    const grouped = settlers.reduce<Record<string, Settler[]>>((acc, settler) => {
+        const job = jobs[settler.job];
+        const groupName = job?.group?.trim() || UNASSIGNED_GROUP;
+
+        if (!acc[groupName]) {
+            acc[groupName] = [];
+        }
+        acc[groupName].push(settler);
+        return acc;
+    }, {});
+
+    return Object.entries(grouped).sort(([a], [b]) => {
+        if (a === UNASSIGNED_GROUP) return 1;
+        if (b === UNASSIGNED_GROUP) return -1;
+        return a.localeCompare(b);
+    });
+}
 
 export const SettlementList = () => {
     const data = useSettlementStore((state) => state.data);
@@ -28,62 +50,78 @@ export const SettlementList = () => {
 
     return (
         <>
-            {data.map((item) => (
-                <details key={item.settlement} className="settlement-group">
-                    <summary className="settlement-header">
-                        <h3>
-                            {item.settlement} ({item.settlers.length})
-                        </h3>
-                    </summary>
+            {data.map((item) => {
+                const groupedSettlers = groupSettlersByJobGroup(item.settlers);
 
-                    <div className="settler-grid">
-                        {item.settlers.map((settler: Settler, index) => {
-                            const rowKey = `${item.settlement}::${settler.id}`;
-                            const isEditing = editingKey === rowKey;
-                            const reactKey = settler.id ?? `${settler.name}-${index}`;
+                return (
+                    <details key={item.settlement} className="settlement-group">
+                        <summary className="settlement-header">
+                            <h3>
+                                {item.settlement} ({item.settlers.length})
+                            </h3>
+                        </summary>
 
-                            // Edit
-                            if (isEditing) {
-                                return (
-                                    <EditSettlerForm
-                                        key={reactKey}
-                                        currentSettlement={item.settlement}
-                                        settler={settler}
-                                        onSave={handleSaveEdit}
-                                        onCancel={() => setEditingKey(null)}
-                                    />
-                                );
-                            }
+                        {groupedSettlers.map(([groupName, groupSettlers]) => (
+                            <Fragment key={groupName}>
+                                <span className="job-group-header">
+                                    {groupName} ({groupSettlers.length})
+                                </span>
 
-                            // Display
-                            const job = jobs[settler.job];
+                                <div className="settler-grid">
+                                    {groupSettlers.map((settler: Settler, index) => {
+                                        const rowKey = `${item.settlement}::${settler.id}`;
+                                        const isEditing = editingKey === rowKey;
+                                        const reactKey = settler.id ?? `${settler.name}-${index}`;
 
-                            return (
-                                <div key={reactKey} className="settler-row">
-                                    <strong className="settler-name" title={settler.name}>
-                                        {settler.name}
-                                    </strong>
+                                        // Edit
+                                        if (isEditing) {
+                                            return (
+                                                <EditSettlerForm
+                                                    key={reactKey}
+                                                    currentSettlement={item.settlement}
+                                                    settler={settler}
+                                                    onSave={handleSaveEdit}
+                                                    onCancel={() => setEditingKey(null)}
+                                                />
+                                            );
+                                        }
 
-                                    <span
-                                        className="settler-job"
-                                        title={job?.name ?? "Unemployed"}
-                                    >
-                                        {job?.name ?? "Unemployed"}
-                                    </span>
+                                        // Display
+                                        const job = jobs[settler.job];
 
-                                    <span className="settler-note" title={settler.note ?? ""}>
-                                        {settler.note ?? ""}
-                                    </span>
+                                        return (
+                                            <div key={reactKey} className="settler-row">
+                                                <strong className="settler-name" title={settler.name}>
+                                                    {settler.name}
+                                                </strong>
 
-                                    <SpecialBar settler={settler} />
+                                                <span
+                                                    className="settler-job"
+                                                    title={job?.name ?? "Unemployed"}
+                                                >
+                                                    {job?.name ?? "Unemployed"}
+                                                </span>
 
-                                    <SettlerAction settler={settler} item={item} rowKey={rowKey} />
+                                                <span className="settler-note" title={settler.note ?? ""}>
+                                                    {settler.note ?? ""}
+                                                </span>
+
+                                                <SpecialBar settler={settler} />
+
+                                                <SettlerAction
+                                                    settler={settler}
+                                                    item={item}
+                                                    rowKey={rowKey}
+                                                />
+                                            </div>
+                                        );
+                                    })}
                                 </div>
-                            );
-                        })}
-                    </div>
-                </details>
-            ))}
+                            </Fragment>
+                        ))}
+                    </details>
+                );
+            })}
         </>
     );
 };
