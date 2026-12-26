@@ -15,6 +15,3 @@ export const useSettlementStore = create<SettlementStore>((set) => ({
   editingKey: null,
   setEditingKey: (editingKey) => set({ editingKey }),
 }));
-
-
-// const [editingKey, setEditingKey] = useState<string | null>(null);

@@ -1,12 +1,12 @@
 import { Fragment } from "react";
 import { useSettlementStore } from "../store/useSettlementStore";
-import jobs from "../assets/jobs.json";
 import { moveOrUpdateSettler } from "../services/db";
 import { EditSettlerForm } from "./EditSettlerForm";
 import { SettlerAction } from "./SettlerAction";
-import type { Settler } from "../types/";
 import { SpecialBar } from "./SpecialBar";
+import jobs from "../assets/jobs.json";
 import styles from './SettlementList.module.css'
+import type { Settler } from "../types/";
 
 const UNASSIGNED_GROUP = "Unassigned";
 

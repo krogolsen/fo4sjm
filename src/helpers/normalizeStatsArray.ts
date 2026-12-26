@@ -1,4 +1,4 @@
-import stats from '.././assets/stats.json';
+import stats from '../assets/stats.json';
 
 export function normalizeStatsArray(
   rawStats?: number[] | Record<string, number>

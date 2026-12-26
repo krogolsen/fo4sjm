@@ -1,8 +1,8 @@
 import { getStatValue } from "../helpers";
 import stats from "../assets/stats.json";
 import jobs from "../assets/jobs.json";
-import type { SpecialBarProps } from "../types";
 import styles from './SpecialBar.module.css'
+import type { SpecialBarProps } from "../types";
 
 export const SpecialBar = ({ settler }: SpecialBarProps) => {
 

@@ -2,8 +2,8 @@ import { useState } from "react";
 import { normalizeStatsArray, sortedSettlements } from "../helpers";
 import jobs from "../assets/jobs.json";
 import stats from "../assets/stats.json";
-import type { EditSettlerFormProps, Settler } from "../types/";
 import styles from './EditSettlerForm.module.css'
+import type { EditSettlerFormProps, Settler } from "../types/";
 
 export const EditSettlerForm = ({
   currentSettlement,

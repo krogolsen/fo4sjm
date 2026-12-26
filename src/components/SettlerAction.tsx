@@ -1,7 +1,7 @@
 import { deleteSettler, updateSettler } from "../services/db";
 import { useSettlementStore } from "../store/useSettlementStore";
-import type { Settler, SettlerItemProps } from "../types";
 import styles from './SettlerAction.module.css'
+import type { Settler, SettlerItemProps } from "../types";
 
 export const SettlerAction = ({ settler, item, rowKey }: SettlerItemProps) => {
     const setData = useSettlementStore((state) => state.setData);
