@@ -50,7 +50,7 @@ export const SettlementAddForm = () => {
 
     return (
         <form onSubmit={handleAddSettler} className={styles.form}>
-            <div className={styles.formPartOne}>
+            <div className={styles.formInputDiv}>
                 <label htmlFor="settlement-select">Settlements</label>
                 <select
                     id="settlement-select"
