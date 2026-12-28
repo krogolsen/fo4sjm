@@ -4,6 +4,7 @@ import { sortedSettlements } from '../helpers';
 import { useSettlementStore } from '../store/useSettlementStore';
 import stats from '../assets/stats.json';
 import jobs from '../assets/jobs.json';
+import styles from './SettlementAddForm.module.css'
 
 export const SettlementAddForm = () => {
 
@@ -48,51 +49,54 @@ export const SettlementAddForm = () => {
     }, [setData]);
 
     return (
-        <form onSubmit={handleAddSettler}>
-            <label htmlFor="settlement-select">Settlements</label>
-            <select
-                id="settlement-select"
-                value={selectedSettlement}
-                onChange={(e) => setSelectedSettlement(e.target.value)}
-            >
-                {sortedSettlements.map((settlement) => (
-                    <option key={settlement.name} value={settlement.name}>
-                        {settlement.name}
-                    </option>
-                ))}
-            </select>
+        <form onSubmit={handleAddSettler} className={styles.form}>
+            <div className={styles.formPartOne}>
+                <label htmlFor="settlement-select">Settlements</label>
+                <select
+                    id="settlement-select"
+                    value={selectedSettlement}
+                    onChange={(e) => setSelectedSettlement(e.target.value)}
+                >
+                    {sortedSettlements.map((settlement) => (
+                        <option key={settlement.name} value={settlement.name}>
+                            {settlement.name}
+                        </option>
+                    ))}
+                </select>
 
-            <label htmlFor="job-select">Jobs</label>
-            <select
-                id="job-select"
-                value={selectedJob}
-                onChange={(e) => setSelectedJob(Number(e.target.value))}
-            >
-                {jobs.map((job, idx) => (
-                    <option key={job.name} value={idx}>
-                        {job.name}
-                    </option>
-                ))}
-            </select>
+                <label htmlFor="job-select">Jobs</label>
+                <select
+                    id="job-select"
+                    value={selectedJob}
+                    onChange={(e) => setSelectedJob(Number(e.target.value))}
+                >
+                    {jobs.map((job, idx) => (
+                        <option key={job.name} value={idx}>
+                            {job.name}
+                        </option>
+                    ))}
+                </select>
 
-            <label htmlFor="settler-name">Settler Name</label>
-            <input
-                id="settler-name"
-                type="text"
-                placeholder="Settler name"
-                value={newSettlerName}
-                onChange={(e) => setNewSettlerName(e.target.value)}
-                required
-            />
+                <label htmlFor="settler-name">Settler Name</label>
+                <input
+                    id="settler-name"
+                    type="text"
+                    placeholder="Settler name"
+                    value={newSettlerName}
+                    onChange={(e) => setNewSettlerName(e.target.value)}
+                    required
+                />
+                <input
+                    type="text"
+                    placeholder="Note (optional)"
+                    value={newSettlerNote}
+                    onChange={(e) => setNewSettlerNote(e.target.value)}
+                />
 
-            <input
-                type="text"
-                placeholder="Note (optional)"
-                value={newSettlerNote}
-                onChange={(e) => setNewSettlerNote(e.target.value)}
-            />
 
-            <div>
+            </div>
+
+            <div className={styles.formStats}>
                 {stats.map((s, idx) => (
                     <label key={s.Abbreviation} style={{ marginRight: '8px' }}>
                         {s.Abbreviation}

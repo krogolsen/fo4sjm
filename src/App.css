@@ -1,40 +1,3 @@
-/* Top Add-Settler Form */
-form {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 8px 12px;
-  background: var(--surface);
-  border: 1px solid var(--border);
-  border-radius: var(--radius);
-  padding: 12px;
-  margin-bottom: 18px;
-}
-
-form>label {
-  font-size: 0.8rem;
-  font-weight: 600;
-  color: var(--text-muted);
-}
-
-form>div {
-  width: 100%;
-  display: flex;
-  flex-wrap: wrap;
-  gap: 8px;
-  padding-top: 6px;
-  border-top: 1px solid var(--border);
-}
-
-form>div label {
-  display: inline-flex;
-  align-items: center;
-  gap: 4px;
-  font-size: 0.8rem;
-  font-weight: 600;
-}
-
-/* Inputs & Selects */
 input[type='text'],
 input[type='number'],
 select {
@@ -58,7 +21,9 @@ input[type='number'] {
   padding: 3px 4px;
 }
 
-/* Buttons */
+
+
+
 button {
   cursor: pointer;
   border: 1px solid var(--border);
@@ -73,3 +38,4 @@ button {
 button:hover {
   background: var(--secondary-hover);
 }
+
